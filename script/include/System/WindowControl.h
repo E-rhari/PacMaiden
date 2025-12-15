@@ -57,11 +57,11 @@ void changeScene(Scenes screen){
         case PVP: break;
         case TITLE: break;
         case NEXT: break;
-        case QUITGAME: CloseWindow(); break;
+        case QUITGAME:  CloseWindow(); break;
     }
 }
 
-
+ 
 /** @brief Permite que o usuário feche a tela usando ctrl + c */
 void userClose(){
     if(IsKeyDown(KEY_LEFT_CONTROL) && IsKeyDown(KEY_C))

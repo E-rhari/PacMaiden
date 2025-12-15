@@ -91,6 +91,11 @@ void drawPVP(Map map, Vector2** mapCellPosInSprite, PacMaiden* players, Ghost* g
     
     if(gameState==PAUSED)
         drawOpenedMenu(buttons);
+    if(gameState==SAVING)
+        drawOpenedMenu(buttons);
+    if(gameState==LOADING)
+        drawOpenedMenu(buttons);
+
         
     EndDrawing();
 }

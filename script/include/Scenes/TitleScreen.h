@@ -136,9 +136,9 @@ void titleScreen(){
     Vector2 titlePosition = {0,0};
 
     int ghostPartsAmount = 4;
-    Texture ghostPartsBack[ghostPartsAmount];
-    Texture ghostPartsFront[ghostPartsAmount];
-    Vector2 ghostPartsPosition[ghostPartsAmount];
+    Texture ghostPartsBack[4];
+    Texture ghostPartsFront[4];
+    Vector2 ghostPartsPosition[4];
     for(int i=0; i<ghostPartsAmount; i++){
         char path[100];
         sprintf(path, getFilePath("../../sprites/title/DeadGhostParts/Ghost%dBack.png"), i);
@@ -190,7 +190,7 @@ void initSaveTitleButton(Rectangle *save){
     int savePicOffset = 50;
     int padding = 50;
     
-    for(int i=0; i<4;i++)
+    for(int i=0; i<3;i++)
         save[i] = (Rectangle){saveBox.x + savePicOffset, saveBox.y + padding*(i+1) + saveRecy*i, saveRecx, saveRecy};
 }
 
@@ -201,7 +201,7 @@ bool isSaveTitleFileHovered(Rectangle save){
 
 int isSaveTitleFileClicked(Rectangle* save){
 
-  for(int i=0;i<4;i++)
+  for(int i=0;i<3;i++)
      if(isSaveTitleFileHovered(save[i]) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON)){
         return i;
      }
@@ -225,7 +225,7 @@ void isTitleGameSaved(Rectangle* save){
             showSaved = false;
         }
     }
-    for (int i = 0; i < 4; i++)
+    for (int i = 0; i < 3; i++)
     {
         if (isSaveTitleFileHovered(save[i]) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
         {
@@ -268,7 +268,7 @@ void drawTitleSaveStates(Rectangle*savePic){
 
     Vector2 mousePos = GetMousePosition();
 
-    for(int i = 0; i < 4; i++){
+    for(int i = 0; i < 3; i++){
         bool hovered = CheckCollisionPointRec(mousePos, savePic[i]);
         Color saveColorHovered = hovered ? GRAY : BLACK;
         DrawRectangleRounded(savePic[i], 0.1f, 10, saveColorHovered);
