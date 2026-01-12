@@ -30,7 +30,7 @@ static void drawTeamSplashScreen(Color fadeColor){
 
 /** @brief Splash sreen inicial do jogo, mostrando o nome da equipe */
 void teamSplashScreen(){
-    WaitTime(1);
+    smartWait(1);
     Color fadeColor = BLACK;
     ProceduralAnimation fadeAnimation = {GetTime(), true};
 
@@ -44,8 +44,10 @@ void teamSplashScreen(){
             fadeColor.a = 0;
             return;
         }
+
+        emscripten_sleep(TIME_PER_FRAME);
     }
-    WaitTime(1);
+    smartWait(1);
     fadeAnimation = (ProceduralAnimation){GetTime(), true};
     while(fadeAnimation.running){
         fadeIn(&fadeColor, &fadeAnimation, 2.0f);
@@ -57,8 +59,10 @@ void teamSplashScreen(){
             fadeColor.a = 0;
             return;
         }
+
+        emscripten_sleep(TIME_PER_FRAME);
     }
-    WaitTime(1);
+    smartWait(1);
 }
 
 

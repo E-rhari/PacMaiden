@@ -1,5 +1,6 @@
 #include "raylib.h"
 #include"raymath.h"
+#include "emscripten.h"
 #include<string.h>
 #include<stdbool.h>
 #include<stdlib.h>

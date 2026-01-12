@@ -2,6 +2,7 @@
 #include "raylib.h"
 
 #include "../System/WindowControl.h"
+#include "../Animations/ProceduralAnimation.h"
 
 #pragma once
 
@@ -158,6 +159,8 @@ void titleScreen(){
         drawTitleScreen(pacmaidenIlustration, &pacmaidenIllustrationPosition, title, &titlePosition, ghostPartsBack, ghostPartsFront, ghostPartsAmount, ghostPartsPosition, &titleAnimation);
         DrawRectangle(0,0, WIDTH, HEIGHT+HUDHEIGHT, fadeColor);
         EndDrawing();
+
+        emscripten_sleep(TIME_PER_FRAME);
     }
     fadeAnimation = (ProceduralAnimation){GetTime(), true};
     while(fadeAnimation.running){
@@ -169,8 +172,10 @@ void titleScreen(){
         drawTitleScreen(pacmaidenIlustration, &pacmaidenIllustrationPosition, title, &titlePosition, ghostPartsBack, ghostPartsFront, ghostPartsAmount, ghostPartsPosition, &titleAnimation);
         DrawRectangle(0,0, WIDTH, HEIGHT+HUDHEIGHT, fadeColor);
         EndDrawing();
+
+        emscripten_sleep(TIME_PER_FRAME);
     }
-    WaitTime(1);
+    smartWait(1);
 
     StopMusicStream(titleTheme);
     UnloadMusicStream(titleTheme);

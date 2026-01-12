@@ -1,5 +1,7 @@
 #!/bin/bash
 
+EMSDK_PATH ?= /home/user/emsdk
+
 rm ./main.bin
 gcc main.c -o main.bin -lraylib -lm -lpthread -ldl -lrt -lX11
 ./main.bin

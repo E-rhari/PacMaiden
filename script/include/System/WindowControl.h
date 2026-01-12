@@ -6,6 +6,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#define FRAMERATE 60
+#define TIME_PER_FRAME 1/FRAMERATE
+
 #define WIDTH 1600
 #define HEIGHT 800
 #define HUDHEIGHT 40
@@ -71,7 +74,7 @@ void userClose(){
 
 void inicializeWindow(){
     InitWindow(WIDTH, HEIGHT + HUDHEIGHT, "-= PacMaiden =-");
-    SetTargetFPS(60);
+    SetTargetFPS(FRAMERATE);
     srand(time(NULL));
 }
 
@@ -80,4 +83,14 @@ void inicializeWindow(){
 bool isPositionInsideScreen(Vector2 position,Vector2 displacement){
     return (int)position.y+(int)displacement.y>=0 && (int)position.y+(int)displacement.y<HEIGHT
         && (int)position.x+(int)displacement.x>=0 && (int)position.x+(int)displacement.x<WIDTH;
+}
+
+
+void smartWait(double seconds){
+    #ifdef __EMSCRIPTEN__
+        emscripten_sleep(seconds*1000);
+    #else
+        WaitTime(seconds);
+    #endif
+
 }
