@@ -1,0 +1,6 @@
+#!/bin/bash
+
+EMSDK_PATH ?= /home/user/emsdk
+
+emcc -o WebBuild/pacmaiden.html main.c -Os -Wall /usr/share/raylib/src/web/libraylib.a -std=c99  -s USE_GLFW=3 -s ASYNCIFY --shell-file /usr/share/emsdk/upstream/emscripten/src/shell.html -DPLATFORM_WEB --preload-file ../../sprites --preload-file ../../audio -I. -I/usr/share/raylib/src -L. -L/usr/share/raylib/src -L/usr/share/raylib/src/external -s FORCE_FILESYSTEM=1
+python -m http.server 8080

@@ -13,6 +13,7 @@ GameState gameState;
 #include <dirent.h>
 #include <string.h>
 #include <time.h>
+#include <stdio.h>
 
 #pragma once
 
@@ -30,22 +31,18 @@ Ghost* instantiateGhostsInPVP(Map map){
 }
 /** @brief conta a quantidade de mapas que existem*/
 int PVPMapsQuantity(){
-
     DIR *directory;
     struct dirent *element;
     int files = 0;
     
-    #ifdef _WIN32
-        directory = opendir("PacMaiden/sprites/maps");
-
-    #elif __linux__
-        directory = opendir("../../sprites/maps");
-    #endif
+    directory = opendir(getFilePath("PacMaiden/sprites/maps"));
 
     if(!directory){
         printf("Diretório não encontrado");
         return -1;
     }
+
+    printf("\n\nTSURASUZUSU\n");
 
     while((element = readdir(directory))!=NULL){
         int len = strlen(element->d_name);
@@ -161,7 +158,6 @@ bool isPlayersDead(PacMaiden* players){
 
 
 void updatePVP(PacMaiden* players, Vector2** mapCellPosInSprite, Ghost* ghosts, Map map, OptionButton* buttons, Music* tracks, Sound* effects){
-
     int pallets = countPallets(map);
 
     while(!WindowShouldClose()){
@@ -196,10 +192,13 @@ void updatePVP(PacMaiden* players, Vector2** mapCellPosInSprite, Ghost* ghosts, 
                 return;
             break;
         }
+
+        asyncify();
     }
 }
 /** @brief Inicializa os elementos utilizados no pvp*/
 void StartPVP(){
+    printf("\n\nCHIRASHIZUSHI\n");
     srand(time(NULL));
 
     bool isSinglePlayer = false;
@@ -219,6 +218,7 @@ void StartPVP(){
     }while(player2Spawn==player1Spawn);
     PacMaiden player1 = initPacMaiden(searchInMap(map, '.')[0], RADIUS, SPEED+1, YELLOW, 3, 0,YELLOW_PACMAIDEN_SPRITE);
     PacMaiden player2 = initPacMaiden(searchInMap(map, '.')[player2Spawn], RADIUS, SPEED, PURPLE, 3, 0,PURPLE_PACMAIDEN_SPRITE);
+
 
     PacMaiden *players = malloc(sizeof(PacMaiden)*2);
     players[0]=player1;
@@ -245,7 +245,6 @@ void StartPVP(){
     updatePVP(players, mapCellPosInSprite, ghosts,map,buttons, tracks, effects);
     if(gameState == GAMEOVER)
         gameOverCutscene(players, mapCellPosInSprite, ghosts, map, true);
-
 
     if(gameState!=EXIT)
         winPVPCutscene(players);

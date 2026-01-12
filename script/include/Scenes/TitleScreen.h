@@ -160,7 +160,7 @@ void titleScreen(){
         DrawRectangle(0,0, WIDTH, HEIGHT+HUDHEIGHT, fadeColor);
         EndDrawing();
 
-        emscripten_sleep(TIME_PER_FRAME);
+        asyncify();
     }
     fadeAnimation = (ProceduralAnimation){GetTime(), true};
     while(fadeAnimation.running){
@@ -173,7 +173,7 @@ void titleScreen(){
         DrawRectangle(0,0, WIDTH, HEIGHT+HUDHEIGHT, fadeColor);
         EndDrawing();
 
-        emscripten_sleep(TIME_PER_FRAME);
+        asyncify();
     }
     smartWait(1);
 

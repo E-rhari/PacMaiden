@@ -92,5 +92,11 @@ void smartWait(double seconds){
     #else
         WaitTime(seconds);
     #endif
+}
 
+
+void asyncify(){
+    #ifdef __EMSCRIPTEN__
+        emscripten_sleep(TIME_PER_FRAME);
+    #endif
 }

@@ -45,7 +45,7 @@ void teamSplashScreen(){
             return;
         }
 
-        emscripten_sleep(TIME_PER_FRAME);
+        asyncify();
     }
     smartWait(1);
     fadeAnimation = (ProceduralAnimation){GetTime(), true};
@@ -60,7 +60,7 @@ void teamSplashScreen(){
             return;
         }
 
-        emscripten_sleep(TIME_PER_FRAME);
+        asyncify();
     }
     smartWait(1);
 }
@@ -109,6 +109,8 @@ void gameStartCutscene(PacMaiden* pacmaiden, Vector2** mapCellPosInSprite, Ghost
 
         if(!IsMusicStreamPlaying(startTrack) || IsKeyPressed(KEY_TAB) || IsGamepadButtonPressed(0, GAMEPAD_BUTTON_RIGHT_FACE_DOWN))
             gameState = RUNNING;
+
+        asyncify();
     }
     for(int i=0; i<4; i++)
         ghosts[i].chara.sprite.tint.a = 255;
@@ -148,7 +150,7 @@ void gameOverCutscene(PacMaiden* pacmaiden, Vector2** mapCellPosInSprite, Ghost*
     DrawText("TAB ou (A) para pular", WIDTH/2 - 80, HEIGHT+15, 20, RAYWHITE);
     EndDrawing();
 
-    WaitTime(0.5);
+    smartWait(0.5);
 
     Color messageColorRec = BLACK;
     Color messageColorText = RAYWHITE;
@@ -171,6 +173,8 @@ void gameOverCutscene(PacMaiden* pacmaiden, Vector2** mapCellPosInSprite, Ghost*
             StopMusicStream(gameOverTrack);
             break;
         }
+
+        asyncify();
     }
     
     messageColorRec.a = 255;
@@ -189,10 +193,14 @@ void gameOverCutscene(PacMaiden* pacmaiden, Vector2** mapCellPosInSprite, Ghost*
         drawGameOverCutsceneElements(pacmaiden, mapCellPosInSprite, ghosts, map, PVP, messageColorRec, messageColorText);
         DrawRectangle(0,0, WIDTH, HEIGHT+HUDHEIGHT, fadeOutColor);
         EndDrawing();
+
+        asyncify();
     }
 
-    while(IsMusicStreamPlaying(gameOverTrack))
+    while(IsMusicStreamPlaying(gameOverTrack)){
         UpdateMusicStream(gameOverTrack);
+        asyncify();
+    }
 
     StopMusicStream(gameOverTrack);
     UnloadMusicStream(gameOverTrack);
@@ -229,5 +237,7 @@ void winPVPCutscene(PacMaiden *players){
         if(IsKeyPressed(KEY_TAB) || IsGamepadButtonPressed(0, GAMEPAD_BUTTON_RIGHT_FACE_DOWN))
             break;
         EndDrawing();
+
+        asyncify();
     }
 }

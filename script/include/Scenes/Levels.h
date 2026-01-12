@@ -161,6 +161,7 @@ void update(PacMaiden* pacmaiden, Vector2** mapCellPosInSprite, Ghost* ghosts, M
                 return;
             break;
         }
+        asyncify();
     }
 }
 
